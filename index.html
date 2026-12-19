@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AG Benelux Transport | Your Trusted Partner in Transport & Logistics</title>
+  <link rel="stylesheet" href="css/all.min.css">
+  <link rel="preload" as="image" href="port.webp">
+  <meta name="robots" content="noindex">
+  <style>
+    :root {
+      --black: #050a10;
+      --navy-950: #060d16;
+      --navy-900: #0b1827;
+      --navy-800: #12263d;
+      --red: #e11d28;
+      --red-glow: #ff3b46;
+      --red-dark: #b3121b;
+      --text: #0f1c2e;
+      --muted: #52647a;
+      --surface: #f4f7fb;
+      --white: #ffffff;
+      --border: #e2eaf2;
+      --green: #16a34a;
+      --amber: #d97706;
+      --shadow-xl: 0 25px 55px -12px rgba(6, 13, 22, 0.22);
+      --shadow-red: 0 12px 28px -6px rgba(225, 29, 40, 0.48);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .logo-text strong {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+    /* === TOP BAR === */
+    .top-bar {
+      background: var(--black);
+      color: #b0c4de;
+      font-size: 0.81rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .top-bar a {
+      color: #e2ecf7;
+      text-decoration: none;
+      margin-left: 1.1rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .top-bar a:hover { color: var(--red-glow); }
+    .top-bar i { color: var(--red-glow); margin-right: 0.38rem; }
+
+    .lang-switcher { display: inline-flex; gap: 0.28rem; margin-left: 1rem; }
+    .lang-btn {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #dbe7f4;
+      padding: 0.14rem 0.48rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active, .lang-btn:hover { background: var(--red); color: white; border-color: var(--red); }
+
+    /* === NAVBAR === */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 13, 22, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 78px;
+      gap: 1rem;
+    }
+
+    .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; flex-shrink: 0; }
+    .logo-mark {
+      background: linear-gradient(135deg, var(--red-glow), var(--red));
+      color: white; font-weight: 900; font-size: 1.5rem;
+      padding: 0.22rem 0.62rem; border-radius: 8px;
+      transform: skew(-7deg); box-shadow: 0 4px 14px rgba(225, 29, 40, 0.5);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.02; }
+    .logo-text strong { font-size: 1.4rem; font-weight: 900; color: #ffffff; }
+    .logo-text span { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.22em; color: var(--red-glow); }
+
+    .nav-links {
+      display: flex; gap: 1.1rem; font-weight: 600; font-size: 0.83rem;
+      color: #dbe7f4; align-items: center; flex-wrap: wrap;
+    }
+    .nav-links a { text-decoration: none; color: inherit; transition: color 0.2s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--red-glow); }
+
+    .nav-actions { display: flex; gap: 0.55rem; align-items: center; flex-shrink: 0; }
+    .btn-nav-outline {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.24);
+      color: white; padding: 0.52rem 0.8rem; border-radius: 8px;
+      font-weight: 700; font-size: 0.76rem; cursor: pointer; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+    }
+    .btn-nav-outline:hover { background: rgba(255,255,255,0.18); border-color: white; }
+
+    /* === FULL-SCREEN HOME SCREEN (HERO) WITH YOUR TRUCK IMAGE === */
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      background-color: var(--black);
+      background-image:linear-gradient(90deg,#050e1cef 0%,#061329aa 31%,transparent 51%),url(port.webp);
+      background-size: cover;
+      background-position: center right;
+      background-repeat: no-repeat;
+      padding: 4rem 0 5rem;
+      color: white;
+    }
+
+    .hero::after {
+      content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--red-glow) 38%, transparent 100%);
+    }
+
+    .hero-content { max-width: 650px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: rgba(225, 29, 40, 0.22); border: 1px solid rgba(255, 59, 70, 0.6);
+      backdrop-filter: blur(6px); color: #ffd6d8; font-weight: 700; font-size: 0.77rem;
+      text-transform: uppercase; letter-spacing: 0.12em; padding: 0.45rem 1.1rem;
+      border-radius: 50px; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 4.8vw, 4.1rem); font-weight: 900; line-height: 1.06;
+      margin-bottom: 1.3rem; text-shadow: 0 6px 28px rgba(0,0,0,0.55);
+    }
+    .hero h1 span { color: var(--red-glow); }
+    .hero p {
+      font-size: 1.13rem; color: #dbe7f4; margin-bottom: 2.2rem; max-width: 580px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.55);
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.6rem; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--red-glow), var(--red));
+      color: white; padding: 0.95rem 2.1rem; border-radius: 10px;
+      font-weight: 800; font-size: 0.95rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      box-shadow: var(--shadow-red); transition: all 0.25s ease;
+      border: none; cursor: pointer;
+    }
+    .btn-primary:hover { transform: translateY(-3px); }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1); color: white;
+      border: 1.5px solid rgba(255, 255, 255, 0.45); backdrop-filter: blur(8px);
+      padding: 0.95rem 1.85rem; border-radius: 10px; font-weight: 700;
+      font-size: 0.95rem; text-decoration: none; display: inline-flex;
+      align-items: center; gap: 0.55rem; transition: all 0.25s ease; cursor: pointer;
+    }
+    .btn-secondary:hover { background: white; color: var(--navy-900); border-color: white; }
+
+    .hero-stats-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem;
+      padding-top: 1.7rem; border-top: 1px solid rgba(255,255,255,0.2);
+    }
+    .hero-stat { display: flex; align-items: center; gap: 0.75rem; }
+    .hero-stat-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: rgba(225, 29, 40, 0.25); border: 1px solid rgba(255, 59, 70, 0.45);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--red-glow); font-size: 1.2rem; flex-shrink: 0;
+    }
+    .hero-stat strong { display: block; font-size: 0.95rem; font-weight: 800; color: white; }
+    .hero-stat span { font-size: 0.79rem; color: #b8cbe0; }
+
+    /* === SECTIONS === */
+    section { scroll-margin-top: 88px; }
+    .section-pad { padding: 5.5rem 0; }
+    .bg-surface { background: var(--surface); }
+
+    .section-header { text-align: center; max-width: 720px; margin: 0 auto 3.5rem; }
+    .section-tag {
+      display: inline-block; color: var(--red); background: #ffe8ea;
+      font-weight: 800; font-size: 0.74rem; text-transform: uppercase;
+      letter-spacing: 0.14em; padding: 0.35rem 0.95rem; border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .section-header h2 {
+      font-size: clamp(2rem, 3.4vw, 2.8rem); font-weight: 900;
+      color: var(--navy-900); line-height: 1.15; margin-bottom: 0.9rem;
+    }
+    .section-header p { color: var(--muted); font-size: 1.07rem; }
+
+    /* === ABOUT US === */
+    .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3.5rem; align-items: center; }
+    .about-content h2 { font-size: clamp(2rem, 3.2vw, 2.7rem); font-weight: 900; color: var(--navy-900); margin-bottom: 1.1rem; line-height: 1.15; }
+    .about-content p { color: var(--muted); font-size: 1.02rem; margin-bottom: 1.1rem; }
+    .about-highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.6rem; }
+    .highlight-box {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.88rem 1rem; border-radius: 12px; display: flex;
+      align-items: center; gap: 0.65rem; font-weight: 700; font-size: 0.89rem; color: var(--navy-900);
+    }
+    .highlight-box i { color: var(--red); }
+
+    .about-card {
+      background: linear-gradient(145deg, var(--navy-900), var(--navy-800));
+      color: white; border-radius: 24px; padding: 2.8rem 2.5rem;
+      box-shadow: var(--shadow-xl); border-left: 6px solid var(--red);
+      position: relative; overflow: hidden;
+    }
+    .about-card::after {
+      content: "\f0d1"; font-family: "Font Awesome 6 Free"; font-weight: 900;
+      position: absolute; font-size: 11rem; right: -25px; bottom: -35px; opacity: 0.07;
+    }
+    .about-card h3 { font-size: 1.8rem; font-weight: 900; margin-bottom: 0.8rem; }
+    .about-card p { color: #c7d8ea; margin-bottom: 1.6rem; }
+    .about-metrics { display: flex; gap: 2rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.15); }
+    .about-metrics strong { display: block; font-size: 1.85rem; font-weight: 900; color: var(--red-glow); }
+    .about-metrics span { font-size: 0.8rem; color: #b8cbe0; }
+
+    /* === SERVICES === */
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; }
+    .service-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2.1rem; transition: all 0.3s ease;
+      display: flex; flex-direction: column;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-xl); border-color: rgba(225, 29, 40, 0.28); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--red-glow), var(--red));
+      color: white; display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; margin-bottom: 1.3rem;
+      box-shadow: 0 10px 20px -6px rgba(225, 29, 40, 0.45);
+    }
+    .service-card h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.6rem; }
+    .service-card p { color: var(--muted); font-size: 0.94rem; flex-grow: 1; margin-bottom: 1.2rem; }
+    .service-link {
+      color: var(--red); font-weight: 800; font-size: 0.88rem; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.45rem; background: none; border: none; cursor: pointer; padding: 0;
+    }
+
+    /* === INTERACTIVE EUROPEAN COVERAGE MAP === */
+    .map-wrapper {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; padding: 2rem; box-shadow: var(--shadow-xl);
+    }
+    .map-svg-box { background: #eef4fa; border-radius: 16px; padding: 1.5rem; }
+    .europe-svg { width: 100%; height: auto; display: block; }
+    .country-node { cursor: pointer; transition: all 0.2s; }
+    .country-node circle { fill: var(--navy-800); stroke: white; stroke-width: 2; transition: all 0.2s; }
+    .country-node:hover circle { fill: var(--red-glow); }
+    .country-node text { font-size: 10px; font-weight: 800; fill: var(--navy-900); pointer-events: none; }
+    .country-node.active circle { fill: var(--red); }
+
+    .map-info h3 { font-size: 1.6rem; font-weight: 900; color: var(--navy-900); margin-bottom: 0.6rem; }
+    .map-info p { color: var(--muted); font-size: 0.96rem; margin-bottom: 1.2rem; }
+    .country-list-btns { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .country-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 0.42rem 0.82rem; border-radius: 50px; font-size: 0.81rem;
+      font-weight: 700; cursor: pointer; color: var(--navy-900); transition: all 0.2s;
+    }
+    .country-chip:hover, .country-chip.active { background: var(--red); color: white; border-color: var(--red); }
+
+    /* === FLEET GALLERY WITH YOUR TRUCK IMAGE === */
+    .fleet-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.5rem; }
+    .fleet-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; transition: transform 0.25s;
+    }
+    .fleet-item:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); }
+    .fleet-img {
+      height: 185px; background: #0b1827; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;
+    }
+    .fleet-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fleet-body { padding: 1.3rem; }
+    .fleet-body h4 { font-size: 1.08rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.3rem; }
+    .fleet-body p { font-size: 0.88rem; color: var(--muted); }
+
+    /* === PORTALS HUB === */
+    .platform-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.6rem; }
+    .platform-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 20px; padding: 2rem; display: flex; flex-direction: column;
+      box-shadow: 0 12px 30px -12px rgba(9, 22, 37, 0.1); transition: all 0.25s ease;
+    }
+    .platform-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-xl); border-color: var(--red); }
+    .medal-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.73rem;
+      font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      padding: 0.28rem 0.78rem; border-radius: 50px; margin-bottom: 0.85rem; width: fit-content;
+    }
+    .medal-gold { background: #fef3c7; color: #b45309; }
+    .medal-silver { background: #e2e8f0; color: #334155; }
+    .medal-bronze { background: #ffedd5; color: #9a3412; }
+    .medal-dark { background: #dbeafe; color: #1e40af; }
+
+    .platform-card h3 { font-size: 1.32rem; font-weight: 900; color: var(--navy-900); margin-bottom: 0.5rem; }
+    .platform-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .platform-list { list-style: none; margin-bottom: 1.25rem; flex-grow: 1; }
+    .platform-list li {
+      font-size: 0.86rem; color: #2c4159; padding: 0.26rem 0;
+      display: flex; align-items: center; gap: 0.5rem; font-weight: 500;
+    }
+    .platform-list li i { color: var(--red); font-size: 0.76rem; }
+
+    /* === QUOTATION SYSTEM === */
+    .quote-system-wrapper {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 24px; box-shadow: var(--shadow-xl);
+      overflow: hidden; display: grid; grid-template-columns: 0.82fr 1.18fr;
+    }
+    .quote-sidebar {
+      background: linear-gradient(155deg, var(--navy-950), var(--navy-800));
+      color: white; padding: 2.8rem 2.4rem;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .quote-sidebar h3 { font-size: 1.7rem; font-weight: 900; margin-bottom: 0.9rem; }
+    .quote-sidebar p { color: #c7d8ea; font-size: 0.94rem; margin-bottom: 1.8rem; }
+    .planning-steps { list-style: none; display: flex; flex-direction: column; gap: 1.1rem; margin-bottom: 1.8rem; }
+    .planning-steps li { display: flex; gap: 0.85rem; align-items: flex-start; }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%; background: var(--red);
+      color: white; font-weight: 800; font-size: 0.8rem;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+    }
+    .planning-steps strong { display: block; font-size: 0.92rem; color: white; }
+    .planning-steps span { font-size: 0.8rem; color: #b8cbe0; }
+
+    .quote-form-pane { padding: 2.8rem; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.32rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.78rem; font-weight: 700; color: var(--navy-900);
+      text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 0.78rem 0.95rem; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-family: inherit; font-size: 0.92rem; background: #fbfdff; transition: all 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--red); background: white;
+      box-shadow: 0 0 0 3px rgba(225, 29, 40, 0.12);
+    }
+
+    .structured-request-box {
+      margin-top: 1.6rem; background: #f0fdf4; border: 1px solid #86efac;
+      border-radius: 14px; padding: 1.3rem; display: none;
+    }
+    .structured-request-box h4 { color: #166534; font-size: 0.98rem; margin-bottom: 0.6rem; }
+    .req-summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 1rem; font-size: 0.84rem; color: #14532d; }
+
+    /* === RECRUITMENT === */
+    .recruit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .vacancy-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.6rem; margin-bottom: 1rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .vacancy-card h4 { font-size: 1.1rem; color: var(--navy-900); }
+    .vacancy-card p { font-size: 0.88rem; color: var(--muted); }
+
+    /* === PORTAL MODAL === */
+    .portal-modal {
+      display: none; position: fixed; inset: 0;
+      background: rgba(5, 10, 16, 0.86); backdrop-filter: blur(8px);
+      z-index: 1000; align-items: center; justify-content: center; padding: 1.2rem;
+    }
+    .portal-shell {
+      background: #f8fafc; width: 100%; max-width: 1140px; max-height: 92vh;
+      border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 35px 70px rgba(0,0,0,0.45); border-top: 5px solid var(--red);
+    }
+    .portal-header {
+      background: var(--navy-900); color: white; padding: 1rem 1.7rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .portal-header h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 0.55rem; }
+    .portal-close {
+      background: rgba(255,255,255,0.12); border: none; color: white;
+      width: 34px; height: 34px; border-radius: 8px; font-size: 1.3rem; cursor: pointer;
+    }
+    .portal-close:hover { background: var(--red); }
+    .portal-body { padding: 1.8rem; overflow-y: auto; flex-grow: 1; }
+
+    .login-box {
+      max-width: 430px; margin: 1.2rem auto; background: white;
+      padding: 2.2rem; border-radius: 16px; border: 1px solid var(--border);
+      box-shadow: var(--shadow-xl);
+    }
+    .login-box h4 { font-size: 1.4rem; color: var(--navy-900); margin-bottom: 0.3rem; }
+    .login-box p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.2rem; }
+    .demo-hint {
+      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+      padding: 0.65rem 0.9rem; border-radius: 8px; font-size: 0.82rem; margin-bottom: 1.1rem;
+    }
+
+    .portal-tabs {
+      display: flex; gap: 0.45rem; border-bottom: 2px solid var(--border);
+      margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 0.4rem;
+    }
+    .portal-tab {
+      background: none; border: none; padding: 0.58rem 0.95rem;
+      font-weight: 700; font-size: 0.86rem; color: var(--muted);
+      cursor: pointer; border-radius: 8px; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .portal-tab.active { background: var(--navy-900); color: white; }
+
+    .portal-pane { display: none; }
+    .portal-pane.active { display: block; }
+
+    .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.4rem; }
+    .dash-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 1.2rem; }
+    .dash-card h5 {
+      font-size: 0.78rem; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 0.4rem; display: flex; align-items: center; gap: 0.4rem;
+    }
+    .dash-card strong { font-size: 1.12rem; color: var(--navy-900); display: block; }
+
+    .data-table {
+      width: 100%; border-collapse: collapse; background: white;
+      border-radius: 12px; overflow: hidden; border: 1px solid var(--border); font-size: 0.86rem;
+    }
+    .data-table th {
+      background: #f1f5f9; text-align: left; padding: 0.7rem 0.9rem;
+      font-size: 0.74rem; text-transform: uppercase; color: var(--muted);
+    }
+    .data-table td { padding: 0.75rem 0.9rem; border-top: 1px solid var(--border); color: var(--navy-900); }
+
+    .status-pill { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 50px; font-size: 0.74rem; font-weight: 800; }
+    .status-green { background: #dcfce7; color: #166534; }
+    .status-amber { background: #fef3c7; color: #92400e; }
+    .status-red { background: #fee2e2; color: #991b1b; }
+
+    .action-btn {
+      background: var(--navy-900); color: white; border: none;
+      padding: 0.38rem 0.72rem; border-radius: 6px; font-size: 0.76rem;
+      font-weight: 700; cursor: pointer;
+    }
+    .action-btn:hover { background: var(--red); }
+
+    /* === WHATSAPP FLOAT === */
+    .whatsapp-float {
+      position: fixed; bottom: 22px; right: 22px; z-index: 300;
+      background: #25D366; color: white; width: 56px; height: 56px;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+      text-decoration: none; transition: transform 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* === CTA & FOOTER === */
+    .cta-banner {
+      padding: 4.8rem 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(225, 29, 40, 0.28) 0%, transparent 50%),
+        linear-gradient(135deg, var(--black) 0%, var(--navy-800) 100%);
+      color: white; text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(2rem, 3.5vw, 2.9rem); font-weight: 900; margin-bottom: 0.9rem; }
+    .cta-banner p { font-size: 1.1rem; color: #c7d8ea; max-width: 640px; margin: 0 auto 2rem; }
+    .cta-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    footer { background: var(--black); color: #8fa6be; padding: 3.8rem 0 2rem; font-size: 0.92rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.2fr; gap: 2.5rem; margin-bottom: 2.5rem; }
+    .footer-col h4 { color: white; font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col a { color: #8fa6be; text-decoration: none; transition: color 0.2s; }
+    .footer-col a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.09); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem;
+    }
+
+    @media (max-width: 1080px) {
+      .nav-links { display: none; }
+      .about-grid, .map-wrapper, .quote-system-wrapper, .recruit-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero { min-height: auto; padding: 4rem 0; background-position: center; }
+      .hero-stats-bar, .form-grid, .about-highlights { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  @font-face{font-family:Inter;src:url(webfonts/inter.woff2);font-weight:100 900}
+@font-face{font-family:'Plus Jakarta Sans';src:url(webfonts/plus-jakarta-sans.woff2);font-weight:200 800}
+html{scroll-padding-top:80px}
+.container{width:100%;padding-inline:5%;max-width:1600px}
+.top-bar{background:#071221;padding:6px 0}
+.top-bar-inner{display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:0}
+.lang-switcher{margin:0;padding:0;border:0}
+.navbar{background:white}
+.nav-inner{height:76px}
+.logo{gap:5px;font-style:italic}
+.logo-mark{background:none;color:#db1424;box-shadow:none;width:auto;height:auto;font:italic 950 36px Arial;letter-spacing:-3px;transform:none}
+.navbar .logo-text strong{color:#0a1422;letter-spacing:-1px}
+.nav-links{color:#142338;gap:1.75vw;font-size:14px;font-weight:600}
+.portal{display:flex;align-items:center;gap:7px;font-size:14px;text-decoration:none;color:#112037;font-weight:600}
+.nav-actions{gap:20px;align-items:center}
+#toggle{display:none;background:none;border:0;font-size:22px;color:#162338;cursor:pointer}
+.btn-primary,.hero .btn-secondary{font-size:14px;border-radius:6px;box-shadow:none;padding:15px 20px;line-height:1.35}
+.btn-primary{background:#d91024}
+.btn-primary:hover{background:#b00b1d}
+.hero{min-height:43vw;padding:3vw 0;background-position:49% center}
+.hero::after,.whatsapp-float{display:none}
+.hero-content{max-width:42%}
+.hero-badge{background:none;border:none;padding:0;color:white;backdrop-filter:none;font-size:12px;letter-spacing:.16em}
+.hero-badge:before{content:'';width:38px;height:3px;background:#ff2639}
+.hero h1{font-size:min(4.85vw,78px);letter-spacing:-.055em;line-height:1.08;text-shadow:none;font-weight:800}
+.hero h1 span{display:block;color:#ff3a49}
+.hero p{font-size:clamp(16px,1.35vw,22px);max-width:35ch;line-height:1.6;color:#edf3ff;text-shadow:none}
+.hero-actions{margin:0;gap:12px}
+.strip{background:#091728}
+.hero-stats-bar{border:0;margin:0;padding:27px 0}
+.hero-stat{justify-content:center}
+.hero-stat-icon{border:0;background:none;color:#ff4652;font-size:26px}
+.hero-stat+.hero-stat{border-left:1px solid #ffffff30}
+.notice{text-align:center;font-size:14px;color:#b41427;padding:12px}
+@media(max-width:1150px){
+.nav-links{display:none}
+#toggle{display:block}
+.nav-links.open{display:grid;position:absolute;inset:100% 0 auto;background:white;padding:22px 5%;box-shadow:0 12px 22px #0002}
+.hero-content{max-width:44%}
+.hero-actions a{padding:13px;font-size:13px}
+}
+@media(max-width:900px){
+.hero{display:block;background:#071528;padding:0}
+.hero:after{display:block;position:static;height:54vw;background:linear-gradient(#071528,transparent 18%),url(port.webp) right bottom/auto 100% no-repeat}
+.hero-content{max-width:none;padding-top:36px}
+.hero h1{font-size:clamp(36px,10vw,62px);margin-bottom:14px}
+.hero-badge{margin-bottom:16px;font-size:10px}
+.hero p{margin-bottom:20px;max-width:45ch}
+.hero-stats-bar{grid-template-columns:1fr;gap:12px}
+.hero-stat{justify-content:start}
+.hero-stat+.hero-stat{border:0}
+.nav-inner{height:65px}
+.nav-actions{display:flex;gap:14px}
+.nav-actions .btn-primary{display:none}
+.top-bar-inner{flex-direction:row;flex-wrap:nowrap;font-size:10px}
+.lang-btn{font-size:10px;padding:4px}
+.section-pad{padding-block:52px}
+.form-grid,.req-summary-grid{grid-template-columns:1fr}
+section *{min-width:0}
+input,select,textarea{max-width:100%}
+}
+@media(max-width:550px){
+.hero:after{height:68vw;background-size:100% 24%,auto 94%;background-position:top,right bottom;background-repeat:no-repeat}
+.navbar .logo-text strong{font-size:19px}
+.portal{font-size:12px}
+.navbar .logo-mark{font-size:31px}
+.hero-actions a{font-size:12px;padding:13px 11px}
+}
+.fleet-gallery{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fleet-img{height:auto;aspect-ratio:3/2}
+.fleet-body h4{letter-spacing:-.025em}
+@media(max-width:1250px){.fleet-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.fleet-gallery{grid-template-columns:1fr}}
+.hero{background-color:#07111e;background-position:right bottom;background-size:100% 100%,auto 100%}.hero h1{font-size:min(4.44vw,76px)}.hero-content{max-width:37%}.hero p{max-width:32ch} 
+@media(max-width:1150px){.hero-actions a{padding:12px 10px}.hero p{margin-bottom:20px}}@media(max-width:900px){.hero-content{max-width:none}.hero h1{font-size:clamp(36px,10vw,62px)}.hero:after{background-size:100% 16%,auto 100%;background-position:top,right bottom;background-repeat:no-repeat;height:64vw;margin-top:24px}}
+.hero{min-height:41.66vw;background:linear-gradient(90deg,rgba(4,13,28,.91),rgba(4,13,28,.74) 21%,rgba(4,13,28,.52) 32%,rgba(4,13,28,.1) 43%,transparent 55%),url(port.webp) 20% center/cover no-repeat}
+.hero:after{display:none}
+.hero-content{max-width:36%}
+.hero h1{font-size:min(4.25vw,74px)}
+.hero p{text-shadow:0 2px 6px #041125;color:white;font-size:clamp(15px,1.25vw,21px)}
+.hero-actions a{padding:14px 1.15vw}
+@media(max-width:1150px){.hero-actions a{font-size:12px;padding:12px 10px}}
+@media(max-width:900px){
+.hero{min-height:0;padding:0 0 64vw;background:#060b1e url(phone.webp) bottom center/100% auto no-repeat}
+.hero-content{max-width:none;padding-top:32px}
+.hero h1{font-size:clamp(36px,10.8vw,60px)}
+.hero p{max-width:38ch;font-size:16px}
+.hero-actions a{padding:14px 15px}
+}
+</style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div><i class="fas fa-location-dot"></i> Antwerp, Belgium</div><div>
+        <div class="lang-switcher">
+          <button class="lang-btn" onclick="setLang('nl', this)">NL</button>
+          <button class="lang-btn active" onclick="setLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="setLang('fr', this)">FR</button>
+          <button class="lang-btn" onclick="setLang('de', this)">DE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="logo">
+        <div class="logo-mark">AG</div>
+        <div class="logo-text">
+          <strong>BENELUX</strong>
+          <span>transport</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="menu">
+        <a href="#about" data-i18n="nav_about">About us</a>
+        <a href="#services" data-i18n="services_link">Services</a>
+        <a href="#coverage" data-i18n="coverage_link">Coverage</a>
+        <a href="#fleet" data-i18n="nav_fleet">Our fleet</a>
+        <a href="#careers" data-i18n="nav_careers">Careers</a>
+        <a href="#contact" data-i18n="contact_link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#portals" class="portal"><i class="fas fa-circle-user"></i> Portals</a>
+        <a href="#quote-system" class="btn-primary" data-i18n="nav_quote">Request a quote</a>
+        <button id="toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HOME SCREEN / HERO WITH YOUR TRUCK IMAGE -->
+  <section id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span data-i18n="hero_badge">AG Benelux Transport</span>
+        </div>
+        <h1 data-i18n="hero_title">From Antwerp <span>to Europe.</span></h1>
+        <p data-i18n="hero_desc">Road transport, cold chain logistics and warehousing near the Port of Antwerp.</p>
+        <div class="hero-actions">
+          <a href="#quote-system" class="btn-primary">
+            <span data-i18n="btn_quote">Request a Quote</span> <i class="fas fa-arrow-right"></i>
+          </a>
+          <a href="#services" class="btn-secondary" data-i18n="btn_services">Our services</a>
+        </div>
+      </div></div></section>
+  <div class="strip"><div class="container">
+        <div class="hero-stats-bar">
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-globe-europe"></i></div>
+            <div>
+              <strong data-i18n="stat1_t">National & International</strong>
+              <span data-i18n="stat1_s">Road transport across Europe</span>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-ship"></i></div>
+            <div>
+              <strong data-i18n="stat2_t">Port of Antwerp</strong>
+              <span data-i18n="stat2_s">Expert port operations</span>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-icon"><i class="fas fa-user-check"></i></div>
+            <div>
+              <strong data-i18n="stat3_t">Professional Drivers</strong>
+              <span data-i18n="stat3_s">Safety & punctuality</span>
+            </div>
+          </div>
+        </div>
+    </div></div>
+
+  <!-- ABOUT US & COMPANY HISTORY -->
+  <section id="about" class="section-pad">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-tag" data-i18n="about_tag">About AG Benelux & Our History</span>
+        <h2 data-i18n="about_h2">Built on Antwerp port expertise, driven by precision.</h2>
+        <p data-i18n="about_p1">
+          Founded as a dedicated Benelux road transport operator, AG Benelux has grown alongside the Port of Antwerp into a full-service logistics partner for national and international shipments.
+        </p>
+        <p data-i18n="about_p2">
+          Our experienced drivers bring extensive knowledge of road transport and port operations, ensuring every shipment is handled with care, precision and professionalism.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> National & international transport</div>
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> Experienced professional drivers</div>
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> Antwerp port operations</div>
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> Strategically located warehouse</div>
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> Refrigerated & frozen transport</div>
+          <div class="highlight-box"><i class="fas fa-check-circle"></i> Commitment to safety & punctuality</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>Your Cargo. Our Commitment.</h3>
+        <p>Partner with AG Benelux for seamless transportation, reliable deliveries and a service you can count on.</p>
+        <div class="about-metrics">
+          <div><strong>24/7</strong><span>Planning & Dispatch</span></div>
+          <div><strong>100%</strong><span>Safety Focus</span></div>
+          <div><strong>EU</strong><span>Road Coverage</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-pad bg-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag" data-i18n="serv_tag">Core Divisions</span>
+        <h2 data-i18n="serv_h2">Complete Transport & Logistics Solutions</h2>
+        <p data-i18n="serv_p">National and international road transport, Port of Antwerp operations, refrigerated and frozen transport, and warehousing.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-truck"></i></div>
+          <h3>National Transport</h3>
+          <p>Fast, reliable daily distribution and full-truckload transport across Belgium with real-time planning support.</p>
+          <button class="service-link" onclick="prefillTransport('National Transport')">Request rate <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-globe-europe"></i></div>
+          <h3>International Transport</h3>
+          <p>Cross-border road freight across Benelux, France, Germany and the rest of Europe with experienced drivers.</p>
+          <button class="service-link" onclick="prefillTransport('International Transport')">Request rate <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-anchor"></i></div>
+          <h3>Port of Antwerp Services</h3>
+          <p>Expert container drayage, terminal operations, customs coordination and port logistics near Antwerp.</p>
+          <button class="service-link" onclick="prefillTransport('Port of Antwerp Operations')">Request rate <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-snowflake"></i></div>
+          <h3>Refrigerated & Frozen Transport</h3>
+          <p>Temperature-controlled reefer transport from chilled (+4°C) to deep-frozen (-25°C) with continuous monitoring.</p>
+          <button class="service-link" onclick="prefillTransport('Refrigerated / Frozen Transport')">Request rate <i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+          <h3>Warehousing & Logistics</h3>
+          <p>Strategically located warehouse offering secure storage, cross-docking and flexible distribution.</p>
+          <button class="service-link" onclick="prefillTransport('Warehousing & Logistics')">Request rate <i class="fas fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EUROPEAN COVERAGE MAP -->
+  <section id="coverage" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">European Coverage</span>
+        <h2>Interactive European Transport Network</h2>
+        <p>Click a hub on the map or choose a country below to see AG Benelux service lanes.</p>
+      </div>
+
+      <div class="map-wrapper">
+        <div class="map-svg-box">
+          <svg class="europe-svg" viewBox="0 0 500 420" xmlns="http://www.w3.org/2000/svg">
+            <path d="M95,120 Q140,60 240,70 Q320,50 380,95 Q430,140 415,220 Q395,300 320,340 Q240,385 160,340 Q95,290 80,210 Z"
+                  fill="#dce7f3" stroke="#b8cde0" stroke-width="2"/>
+            <g class="country-node active" onclick="selectCountry('Belgium', this)">
+              <circle cx="165" cy="185" r="8"/>
+              <text x="178" y="189">Belgium (Antwerp HQ)</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('Netherlands', this)">
+              <circle cx="190" cy="145" r="8"/>
+              <text x="203" y="149">Netherlands</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('France', this)">
+              <circle cx="145" cy="255" r="8"/>
+              <text x="158" y="259">France</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('Germany', this)">
+              <circle cx="275" cy="170" r="8"/>
+              <text x="288" y="174">Germany</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('United Kingdom', this)">
+              <circle cx="95" cy="155" r="8"/>
+              <text x="108" y="159">UK</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('Spain', this)">
+              <circle cx="120" cy="330" r="8"/>
+              <text x="133" y="334">Spain</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('Italy', this)">
+              <circle cx="245" cy="305" r="8"/>
+              <text x="258" y="309">Italy</text>
+            </g>
+            <g class="country-node" onclick="selectCountry('Poland', this)">
+              <circle cx="355" cy="155" r="8"/>
+              <text x="368" y="159">Poland</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-info">
+          <h3 id="mapCountryTitle">Belgium — Antwerp HQ</h3>
+          <p id="mapCountryDesc">Headquarters near the Port of Antwerp with daily national distribution and international departures across Europe.</p>
+          <div class="country-list-btns">
+            <button class="country-chip active" onclick="selectCountry('Belgium')">Belgium</button>
+            <button class="country-chip" onclick="selectCountry('Netherlands')">Netherlands</button>
+            <button class="country-chip" onclick="selectCountry('France')">France</button>
+            <button class="country-chip" onclick="selectCountry('Germany')">Germany</button>
+            <button class="country-chip" onclick="selectCountry('United Kingdom')">UK</button>
+            <button class="country-chip" onclick="selectCountry('Spain')">Spain</button>
+            <button class="country-chip" onclick="selectCountry('Italy')">Italy</button>
+            <button class="country-chip" onclick="selectCountry('Poland')">Poland</button>
+          </div>
+          <button class="btn-primary" onclick="prefillTransport('International Transport')">Request International Rate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET GALLERY WITH YOUR TRUCK IMAGE -->
+  <section id="fleet" class="section-pad bg-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Fleet Gallery</span>
+        <h2>Our transport fleet</h2>
+        <p>From port transfers to frozen deliveries, we match the equipment to your cargo.</p>
+      </div>
+
+      <div class="fleet-gallery">
+        <div class="fleet-item">
+          <div class="fleet-img"><img loading="lazy" src="tractor.webp" width="1536" height="1024" alt="AG Benelux DAF XF 480 tractor unit at the port"></div>
+          <div class="fleet-body">
+            <h4>DAF XF 480 — AG Benelux Livery</h4>
+            <p>Flagship Euro 6 tractor unit at the Port of Antwerp.</p>
+          </div>
+        </div>
+
+        <div class="fleet-item">
+          <div class="fleet-img"><img loading="lazy" src="curtain.webp" width="1536" height="1024" alt="AG Benelux Curtainsider open for side loading with wrapped pallets"></div>
+          <div class="fleet-body">
+            <h4>Curtainsider & Box Trailers</h4>
+            <p>Flexible side/tail loading for palletized and industrial cargo.</p>
+          </div>
+        </div>
+
+        <div class="fleet-item">
+          <div class="fleet-img"><img loading="lazy" src="reefer.webp" width="1536" height="1024" alt="AG Benelux Refrigerated box trailer with front cooling unit"></div>
+          <div class="fleet-body">
+            <h4>Refrigerated & Frozen Trailers</h4>
+            <p>Precision temperature control from +25°C down to -25°C.</p>
+          </div>
+        </div>
+
+        <div class="fleet-item">
+          <div class="fleet-img"><img loading="lazy" src="chassis.webp" width="1536" height="1024" alt="AG Benelux Empty red skeletal container chassis"></div>
+          <div class="fleet-body">
+            <h4>Container Chassis</h4>
+            <p>20ft, 40ft and 45ft skeletal trailers for Antwerp port drayage.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTALS HUB -->
+  <section id="portals" class="section-pad"><p class="notice">Private demo · Use sample data only. Logins and submissions are simulated.</p>
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">AG Benelux Digital Platform</span>
+        <h2>Quotation System, Driver, Customer & Management Portals</h2>
+        <p>One connected platform for quotations, drivers, customers and management.</p>
+      </div>
+
+      <div class="platform-grid">
+        <div class="platform-card">
+          <span class="medal-badge medal-gold">🥇 Online Quotation System</span>
+          <h3>Smart Transport Quotation</h3>
+          <p>Structured shipment request sent directly to the planning department.</p>
+          <ul class="platform-list">
+            <li><i class="fas fa-check"></i> Pickup & delivery locations</li>
+            <li><i class="fas fa-check"></i> Cargo type, weight & quantity</li>
+            <li><i class="fas fa-check"></i> Loading & delivery dates</li>
+            <li><i class="fas fa-check"></i> Temperature requirements</li>
+            <li><i class="fas fa-check"></i> Request a quotation</li>
+          </ul>
+          <a href="#quote-system" class="btn-primary" style="justify-content:center;">Open Quotation Form</a>
+        </div>
+
+        <div class="platform-card">
+          <span class="medal-badge medal-silver">🥈 Driver Portal</span>
+          <h3>Personal Driver Account</h3>
+          <p>Planning, payslips, holiday requests, truck damage reports, CMR uploads and announcements.</p>
+          <ul class="platform-list">
+            <li><i class="fas fa-check"></i> Personal login & work schedule</li>
+            <li><i class="fas fa-check"></i> Payslips & employment documents</li>
+            <li><i class="fas fa-check"></i> Holiday requests</li>
+            <li><i class="fas fa-check"></i> Truck damage reporting</li>
+            <li><i class="fas fa-check"></i> CMR uploads & company announcements</li>
+          </ul>
+          <button class="btn-primary" style="justify-content:center;" onclick="openPortal('driver')">
+            Open Driver Portal <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="platform-card">
+          <span class="medal-badge medal-bronze">🥉 Customer Portal</span>
+          <h3>Customer Self-Service</h3>
+          <p>Book transport, track shipments, view order history, download invoices & proof of delivery.</p>
+          <ul class="platform-list">
+            <li><i class="fas fa-check"></i> Online transport booking</li>
+            <li><i class="fas fa-check"></i> Shipment tracking</li>
+            <li><i class="fas fa-check"></i> Order history</li>
+            <li><i class="fas fa-check"></i> Invoices & proof of delivery</li>
+            <li><i class="fas fa-check"></i> Contact planning department</li>
+          </ul>
+          <button class="btn-primary" style="justify-content:center;" onclick="openPortal('customer')">
+            Open Customer Portal <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+
+        <div class="platform-card">
+          <span class="medal-badge medal-dark">📊 Management Dashboard</span>
+          <h3>Operations & Fleet Control</h3>
+          <p>Manage drivers, transport requests, customers, fleet maintenance and business statistics.</p>
+          <ul class="platform-list">
+            <li><i class="fas fa-check"></i> Manage drivers</li>
+            <li><i class="fas fa-check"></i> Manage transport requests</li>
+            <li><i class="fas fa-check"></i> Manage customers</li>
+            <li><i class="fas fa-check"></i> Manage fleet & maintenance</li>
+            <li><i class="fas fa-check"></i> Business statistics</li>
+          </ul>
+          <button class="btn-primary" style="justify-content:center;" onclick="openPortal('management')">
+            Open Management Dashboard <i class="fas fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ONLINE QUOTATION SYSTEM -->
+  <section id="quote-system" class="section-pad bg-surface">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">🥇 Online Transport Quotation</span>
+        <h2>Request a Structured Transport Quote</h2>
+        <p>Enter pickup/delivery locations, cargo details, dates and temperature requirements. Your request is sent directly to the planning department.</p>
+      </div>
+
+      <div class="quote-system-wrapper">
+        <div class="quote-sidebar">
+          <div>
+            <h3>Structured Request. Faster Quote.</h3>
+            <p>Less administrative work and fewer follow-up questions. Our planning department receives a complete request.</p>
+            <ul class="planning-steps">
+              <li><span class="step-num">1</span><div><strong>Pickup & Delivery</strong><span>Locations and dates</span></div></li>
+              <li><span class="step-num">2</span><div><strong>Cargo & Equipment</strong><span>Type, weight, quantity, temperature</span></div></li>
+              <li><span class="step-num">3</span><div><strong>Planning Review</strong><span>Visible in Management Dashboard</span></div></li>
+              <li><span class="step-num">4</span><div><strong>Quotation Ready</strong><span>Fast, transparent rate</span></div></li>
+            </ul>
+          </div>
+          <div style="font-size:0.85rem; color:#b8cbe0; border-top:1px solid rgba(255,255,255,0.15); padding-top:1.1rem;">
+            <i class="fas fa-clock" style="color:var(--red-glow); margin-right:0.4rem;"></i>
+            Average response: within 2 business hours.
+          </div>
+        </div>
+
+        <div class="quote-form-pane">
+          <form id="quotationForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Pickup Location *</label>
+                <input type="text" id="qPickup" placeholder="Street, City, Country" required>
+              </div>
+              <div class="form-group">
+                <label>Delivery Location *</label>
+                <input type="text" id="qDelivery" placeholder="Street, City, Country" required>
+              </div>
+
+              <div class="form-group">
+                <label>Loading Date *</label>
+                <input type="date" id="qLoadDate" required>
+              </div>
+              <div class="form-group">
+                <label>Delivery Date *</label>
+                <input type="date" id="qUnloadDate" required>
+              </div>
+
+              <div class="form-group">
+                <label>Cargo Type *</label>
+                <select id="qCargoType" required>
+                  <option value="Pallets / General Cargo">Pallets / General Cargo</option>
+                  <option value="Containerized Cargo">Containerized Cargo</option>
+                  <option value="Chilled Food (+4°C)">Chilled Food (+4°C)</option>
+                  <option value="Frozen Cargo (-18°C / -25°C)">Frozen Cargo (-18°C / -25°C)</option>
+                  <option value="Pharmaceutical">Pharmaceutical</option>
+                  <option value="Bulk / Industrial">Bulk / Industrial</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Cargo Weight (kg) *</label>
+                <input type="number" id="qWeight" placeholder="e.g. 18000" min="1" required>
+              </div>
+
+              <div class="form-group">
+                <label>Quantity / Pallets *</label>
+                <input type="text" id="qPallets" placeholder="e.g. 24 pallets" required>
+              </div>
+              <div class="form-group">
+                <label>Temperature Requirement</label>
+                <input type="text" id="qTemp" placeholder="e.g. Dry / +4°C / -18°C" value="Dry / Ambient">
+              </div>
+
+              <div class="form-group full">
+                <label>Type of Transport *</label>
+                <select id="qTransportType" required>
+                  <option value="National Transport">National Transport</option>
+                  <option value="International Transport">International Transport</option>
+                  <option value="Port of Antwerp Operations">Port of Antwerp Operations</option>
+                  <option value="Refrigerated / Frozen Transport">Refrigerated / Frozen Transport</option>
+                  <option value="Warehousing & Logistics">Warehousing & Logistics</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Company Name *</label>
+                <input type="text" id="qCompany" placeholder="Company NV / BV" required>
+              </div>
+              <div class="form-group">
+                <label>Contact Person *</label>
+                <input type="text" id="qContact" placeholder="Full name" required>
+              </div>
+
+              <div class="form-group">
+                <label>Contact Email *</label>
+                <input type="email" id="qEmail" placeholder="name@company.com" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" id="qPhone" placeholder="+32 ..." required>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; margin-top:1.3rem;">
+              <i class="fas fa-paper-plane"></i> Send Request to Planning Department
+            </button>
+          </form>
+
+          <div class="structured-request-box" id="structuredOutput">
+            <h4><i class="fas fa-check-circle"></i> Demo request added to the management dashboard</h4>
+            <div class="req-summary-grid" id="structuredDetails"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. RECRUITMENT -->
+  <section id="careers" class="section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Careers & Recruitment</span>
+        <h2>Join AG Benelux</h2>
+        <p>Explore available vacancies and submit your online application with CV upload.</p>
+      </div>
+
+      <div class="recruit-grid">
+        <div>
+          <div class="vacancy-card">
+            <div>
+              <h4>CE Driver International Transport</h4>
+              <p>Full-time • Antwerp Port Base • Code 95 required</p>
+            </div>
+            <button class="action-btn" onclick="fillVacancy('CE Driver International Transport')">Apply</button>
+          </div>
+          <div class="vacancy-card">
+            <div>
+              <h4>Port of Antwerp Container Drayage Driver</h4>
+              <p>Full-time • Antwerp • Port experience preferred</p>
+            </div>
+            <button class="action-btn" onclick="fillVacancy('Port of Antwerp Container Drayage Driver')">Apply</button>
+          </div>
+          <div class="vacancy-card">
+            <div>
+              <h4>Transport Planner / Dispatch</h4>
+              <p>Full-time • Antwerp HQ • Benelux & EU lanes</p>
+            </div>
+            <button class="action-btn" onclick="fillVacancy('Transport Planner / Dispatch')">Apply</button>
+          </div>
+        </div>
+
+        <div class="dash-card" style="padding:2rem;">
+          <h3 style="margin-bottom:0.8rem; color:var(--navy-900);">Online Application</h3>
+          <form id="applicationForm" onsubmit="event.preventDefault(); alert('Demo only. No application was sent.'); this.reset();">
+            <div class="form-group" style="margin-bottom:0.9rem;">
+              <label>Full Name *</label>
+              <input type="text" id="appName" placeholder="Your full name" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0.9rem;">
+              <label>Email *</label>
+              <input type="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom:0.9rem;">
+              <label>Position Applying For *</label>
+              <input type="text" id="appPosition" placeholder="Select a vacancy or type position" required>
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label>Upload CV (PDF / DOC) *</label>
+              <input type="file" accept=".pdf,.doc,.docx" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+              <i class="fas fa-file-upload"></i> Submit Application & CV
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" class="cta-banner">
+    <div class="container">
+      <h2>Ready to move your cargo?</h2>
+      <p>Contact AG Benelux by phone, email or WhatsApp — or use our quotation system and portals.</p>
+      <div class="cta-buttons">
+        <a href="#quote-system" class="btn-primary">Request a Quote <i class="fas fa-arrow-right"></i></a>
+        <a href="https://wa.me/3231234567" target="_blank" class="btn-secondary"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        <button class="btn-secondary" onclick="openPortal('customer')">Customer Login</button>
+        <button class="btn-secondary" onclick="openPortal('driver')">Driver Login</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="logo" style="margin-bottom: 1rem;">
+            <div class="logo-mark">AG</div>
+            <div class="logo-text">
+              <strong>BENELUX</strong>
+              <span>transport</span>
+            </div>
+          </div>
+          <p>Your trusted partner in national and international road transport, port operations and warehousing near the Port of Antwerp.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">National transport</a></li>
+            <li><a href="#services">International transport</a></li>
+            <li><a href="#services">Port of Antwerp</a></li>
+            <li><a href="#services">Refrigerated & frozen</a></li>
+            <li><a href="#services">Warehousing & logistics</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#about">About us & history</a></li>
+            <li><a href="#fleet">Fleet gallery</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#quote-system">Request a quote</a></li>
+            <li><a href="#portals">Digital portals</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact & Portals</h4>
+          <ul>
+            <li><i class="fas fa-map-pin" style="margin-right: 0.5rem; color: var(--red-glow);"></i> Port of Antwerp Area, Belgium</li>
+            <li><i class="fas fa-phone-alt" style="margin-right: 0.5rem; color: var(--red-glow);"></i> +32 3 123 45 67</li>
+            <li><i class="fas fa-envelope" style="margin-right: 0.5rem; color: var(--red-glow);"></i> planning@agbenelux.be</li>
+            <li><a href="#" onclick="openPortal('management'); return false;">Management Dashboard</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 AG Benelux Transport. All rights reserved.</p>
+        <p>Your Cargo. Our Commitment.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/3231234567" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- PORTAL MODAL -->
+  <div class="portal-modal" id="portalModal">
+    <div class="portal-shell">
+      <div class="portal-header">
+        <h3 id="portalTitle"><i class="fas fa-lock"></i> Portal Login</h3>
+        <button class="portal-close" onclick="closePortal()">&times;</button>
+      </div>
+      <div class="portal-body" id="portalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* 0. MULTI-LANGUAGE */
+    const translations = {
+      en: {
+        nav_home: "Home", nav_about: "About us", nav_national: "National", nav_intl: "International",
+        nav_port: "Port of Antwerp", nav_reefer: "Refrigerated", nav_warehouse: "Warehousing",
+        nav_fleet: "Our fleet", nav_careers: "Careers", nav_quote: "Request a quote",
+        hero_badge: "Your Trusted Partner in Transport & Logistics",
+        hero_title: "Driving Your Cargo <span>Forward.</span>",
+        hero_desc: "At AG Benelux, we specialise in national and international road transport, port operations and warehousing. Strategically located near the Port of Antwerp, we connect businesses with efficient, flexible and reliable logistics solutions.",
+        btn_quote: "Request a Quote", btn_services: "Our services",
+        stat1_t: "National & International", stat1_s: "Road transport across Europe",
+        stat2_t: "Port of Antwerp", stat2_s: "Expert port operations",
+        stat3_t: "Professional Drivers", stat3_s: "Safety & punctuality",
+        about_tag: "About AG Benelux & Our History",
+        about_h2: "Built on Antwerp port expertise, driven by precision.",
+        about_p1: "Founded as a dedicated Benelux road transport operator, AG Benelux has grown alongside the Port of Antwerp into a full-service logistics partner for national and international shipments.",
+        about_p2: "Our experienced drivers bring extensive knowledge of road transport and port operations, ensuring every shipment is handled with care, precision and professionalism.",
+        serv_tag: "Core Divisions", serv_h2: "Complete Transport & Logistics Solutions",
+        serv_p: "National and international road transport, Port of Antwerp operations, refrigerated and frozen transport, and warehousing."
+      },
+      nl: {
+        nav_home: "Home", nav_about: "Over ons", nav_national: "Nationaal", nav_intl: "Internationaal",
+        nav_port: "Haven Antwerpen", nav_reefer: "Koeltransport", nav_warehouse: "Magazijn",
+        nav_fleet: "Onze vloot", nav_careers: "Vacatures", nav_quote: "Offerte aanvragen",
+        hero_badge: "Uw Betrouwbare Partner in Transport & Logistiek",
+        hero_title: "Wij Bewegen Uw Lading <span>Vooruit.</span>",
+        hero_desc: "Bij AG Benelux zijn wij gespecialiseerd in nationaal en internationaal wegtransport, havenoperaties en magazijnbeheer. Strategisch gelegen nabij de Haven van Antwerpen verbinden wij bedrijven met efficiënte, flexibele en betrouwbare logistieke oplossingen.",
+        btn_quote: "Offerte Aanvragen", btn_services: "Ontdek Onze Diensten",
+        stat1_t: "Nationaal & Internationaal", stat1_s: "Wegtransport door heel Europa",
+        stat2_t: "Haven van Antwerpen", stat2_s: "Expertise in havenoperaties",
+        stat3_t: "Professionele Chauffeurs", stat3_s: "Veiligheid & stiptheid",
+        about_tag: "Over AG Benelux & Onze Historie",
+        about_h2: "Gebouwd op Antwerpse havenexpertise, gedreven door precisie.",
+        about_p1: "AG Benelux is uitgegroeid tot een full-service logistieke partner voor nationale en internationale zendingen.",
+        about_p2: "Onze ervaren chauffeurs zorgen voor een zorgvuldige en professionele behandeling van elke zending.",
+        serv_tag: "Kernactiviteiten", serv_h2: "Complete Transport- & Logistieke Oplossingen",
+        serv_p: "Nationaal en internationaal wegtransport, Haven van Antwerpen, koel- en diepvriestransport en magazijnbeheer."
+      },
+      fr: {
+        nav_home: "Accueil", nav_about: "À propos", nav_national: "National", nav_intl: "International",
+        nav_port: "Port d'Anvers", nav_reefer: "Frigorifique", nav_warehouse: "Entreposage",
+        nav_fleet: "Notre flotte", nav_careers: "Carrières", nav_quote: "Demander un devis",
+        hero_badge: "Votre Partenaire de Confiance en Transport & Logistique",
+        hero_title: "Propulsez Votre Cargo <span>Vers l'Avenir.</span>",
+        hero_desc: "Chez AG Benelux, nous sommes spécialisés dans le transport routier national et international, les opérations portuaires et l'entreposage près du Port d'Anvers.",
+        btn_quote: "Demander un Devis", btn_services: "Découvrir Nos Services",
+        stat1_t: "National & International", stat1_s: "Transport routier en Europe",
+        stat2_t: "Port d'Anvers", stat2_s: "Opérations portuaires expertes",
+        stat3_t: "Chauffeurs Professionnels", stat3_s: "Sécurité & ponctualité",
+        about_tag: "À Propos d'AG Benelux & Notre Histoire",
+        about_h2: "Fondé sur l'expertise du port d'Anvers, guidé par la précision.",
+        about_p1: "AG Benelux est devenu un partenaire logistique complet pour les expéditions nationales et internationales.",
+        about_p2: "Nos chauffeurs expérimentés garantissent un traitement soigné et professionnel de chaque expédition.",
+        serv_tag: "Nos Divisions", serv_h2: "Solutions Complètes de Transport & Logistique",
+        serv_p: "Transport routier national et international, Port d'Anvers, transport frigorifique et congelé, et entreposage."
+      },
+      de: {
+        nav_home: "Startseite", nav_about: "Über uns", nav_national: "National", nav_intl: "International",
+        nav_port: "Hafen Antwerpen", nav_reefer: "Kühltransport", nav_warehouse: "Lagerung",
+        nav_fleet: "Unsere Flotte", nav_careers: "Karriere", nav_quote: "Angebot anfordern",
+        hero_badge: "Ihr Vertrauenswürdiger Partner für Transport & Logistik",
+        hero_title: "Bringen Sie Ihre Fracht <span>Vorwärts.</span>",
+        hero_desc: "Bei AG Benelux sind wir auf nationalen und internationalen Straßentransport, Hafenoperationen und Lagerung nahe dem Hafen Antwerpen spezialisiert.",
+        btn_quote: "Angebot Anfordern", btn_services: "Unsere Leistungen",
+        stat1_t: "National & International", stat1_s: "Straßentransport in Europa",
+        stat2_t: "Hafen Antwerpen", stat2_s: "Erfahrene Hafenoperationen",
+        stat3_t: "Professionelle Fahrer", stat3_s: "Sicherheit & Pünktlichkeit",
+        about_tag: "Über AG Benelux & Unsere Geschichte",
+        about_h2: "Auf Antwerpener Hafenerfahrung gebaut, von Präzision getrieben.",
+        about_p1: "AG Benelux hat sich zu einem Full-Service-Logistikpartner für nationale und internationale Sendungen entwickelt.",
+        about_p2: "Unsere erfahrenen Fahrer behandeln jede Sendung mit Sorgfalt, Präzision und Professionalität.",
+        serv_tag: "Kernbereiche", serv_h2: "Komplette Transport- & Logistiklösungen",
+        serv_p: "Nationaler und internationaler Straßentransport, Hafen Antwerpen, Kühl- und Tiefkühltransport sowie Lagerung."
+      }
+    };
+
+    function setLang(lang, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const dict = translations[lang] || translations.en;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+    }
+
+    /* 1. EUROPEAN COVERAGE MAP */
+    const countryData = {
+      'Belgium': { title: 'Belgium — Antwerp HQ', desc: 'Headquarters near the Port of Antwerp with daily national distribution and international departures across Europe.' },
+      'Netherlands': { title: 'Netherlands — Rotterdam & Schiphol Lanes', desc: 'Daily port-to-port and distribution transport connecting Antwerp and Rotterdam.' },
+      'France': { title: 'France — Paris, Lille & Lyon Corridors', desc: 'Direct full-truckload and refrigerated transport to major French logistics hubs.' },
+      'Germany': { title: 'Germany — Ruhr, Frankfurt & Munich', desc: 'Reliable scheduled departures for industrial pallets and container drayage.' },
+      'United Kingdom': { title: 'United Kingdom — Cross-Channel Logistics', desc: 'Customs-coordinated groupage and FTL transport via Benelux ports.' },
+      'Spain': { title: 'Spain — Iberian Long-Haul', desc: 'Temperature-controlled and standard road transport to Barcelona, Madrid and Valencia.' },
+      'Italy': { title: 'Italy — Milan & Northern Italy', desc: 'Scheduled refrigerated and dry cargo lanes to Northern Italian industrial hubs.' },
+      'Poland': { title: 'Poland — Central Europe Hub', desc: 'International road transport connecting Benelux with Warsaw and Central Europe.' }
+    };
+
+    function selectCountry(name, svgNode) {
+      document.querySelectorAll('.country-node').forEach(n => n.classList.remove('active'));
+      document.querySelectorAll('.country-chip').forEach(c => c.classList.remove('active'));
+      if (svgNode) svgNode.classList.add('active');
+      document.querySelectorAll('.country-chip').forEach(c => {
+        if (c.textContent.trim() === name) c.classList.add('active');
+      });
+      const info = countryData[name] || countryData['Belgium'];
+      document.getElementById('mapCountryTitle').textContent = info.title;
+      document.getElementById('mapCountryDesc').textContent = info.desc;
+    }
+
+    /* 2. RECRUITMENT */
+    function fillVacancy(title) {
+      document.getElementById('appPosition').value = title;
+      document.getElementById('appName').focus();
+      document.getElementById('careers').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* 3. QUOTATION SYSTEM */
+    const transportRequests = [
+      { id: 'REQ-105', company: 'Flanders Pharma NV', route: 'Antwerp Port → Munich', dates: '2025-12-22 / 2025-12-23', cargo: 'Pharma | 8,500 kg | 12 pallets | +4°C', type: 'Refrigerated / Frozen Transport', status: 'Pending Quote' },
+      { id: 'REQ-104', company: 'Benelux Retail BV', route: 'Brussels → Paris', dates: '2025-12-20 / 2025-12-20', cargo: 'General Cargo | 14,000 kg | 26 pallets', type: 'International Transport', status: 'In Review' }
+    ];
+
+    function prefillTransport(type) {
+      const select = document.getElementById('qTransportType');
+      if (select) select.value = type;
+      document.getElementById('quote-system').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('quotationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const req = {
+        pickup: document.getElementById('qPickup').value,
+        delivery: document.getElementById('qDelivery').value,
+        loadDate: document.getElementById('qLoadDate').value,
+        unloadDate: document.getElementById('qUnloadDate').value,
+        cargoType: document.getElementById('qCargoType').value,
+        weight: document.getElementById('qWeight').value,
+        pallets: document.getElementById('qPallets').value,
+        temp: document.getElementById('qTemp').value,
+        type: document.getElementById('qTransportType').value,
+        company: document.getElementById('qCompany').value,
+        contact: document.getElementById('qContact').value,
+        email: document.getElementById('qEmail').value,
+        phone: document.getElementById('qPhone').value
+      };
+
+      for(const key in req) {
+        const node=document.createElement('span');
+        node.textContent=req[key];
+        req[key]=node.innerHTML;
+      }
+      const outBox = document.getElementById('structuredOutput');
+      const details = document.getElementById('structuredDetails');
+      details.innerHTML = `
+        <div><strong>Route:</strong> ${req.pickup} &rarr; ${req.delivery}</div>
+        <div><strong>Dates:</strong> ${req.loadDate} to ${req.unloadDate}</div>
+        <div><strong>Cargo Type:</strong> ${req.cargoType}</div>
+        <div><strong>Weight & Qty:</strong> ${req.weight} kg | ${req.pallets}</div>
+        <div><strong>Temperature:</strong> ${req.temp}</div>
+        <div><strong>Transport Type:</strong> ${req.type}</div>
+        <div><strong>Company:</strong> ${req.company} (${req.contact})</div>
+        <div><strong>Contact:</strong> ${req.email} | ${req.phone}</div>
+      `;
+      outBox.style.display = 'block';
+
+      transportRequests.unshift({
+        id: 'REQ-' + (106 + transportRequests.length),
+        company: req.company,
+        route: req.pickup + ' → ' + req.delivery,
+        dates: req.loadDate + ' / ' + req.unloadDate,
+        cargo: `${req.cargoType} | ${req.weight} kg | ${req.pallets} | ${req.temp}`,
+        type: req.type,
+        status: 'New Request'
+      });
+
+      outBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    /* 4. PORTAL SYSTEM */
+    const portalModal = document.getElementById('portalModal');
+    const portalTitle = document.getElementById('portalTitle');
+    const portalBody = document.getElementById('portalBody');
+
+    function openPortal(type) {
+      portalModal.style.display = 'flex';
+      if (type === 'driver') {
+        portalTitle.innerHTML = '<i class="fas fa-id-card"></i> AG Benelux Driver Portal';
+        renderLogin('driver');
+      } else if (type === 'management') {
+        portalTitle.innerHTML = '<i class="fas fa-chart-line"></i> AG Benelux Management Dashboard';
+        renderLogin('management');
+      } else {
+        portalTitle.innerHTML = '<i class="fas fa-user-tie"></i> AG Benelux Customer Portal';
+        renderLogin('customer');
+      }
+    }
+
+    function closePortal() { portalModal.style.display = 'none'; }
+
+    function renderLogin(type) {
+      const config = {
+        driver: { title: 'Driver Sign In', desc: 'Access your planning, payslips, holiday requests & defect reporting.', email: 'driver@demo.be', btn: 'Login to Driver Portal' },
+        customer: { title: 'Customer Sign In', desc: 'Access shipment tracking, order history, invoices & PODs.', email: 'customer@demo.be', btn: 'Login to Customer Portal' },
+        management: { title: 'Management Sign In', desc: 'Manage drivers, transport requests, customers, fleet & statistics.', email: 'admin@agbenelux.be', btn: 'Login to Management Dashboard' }
+      }[type];
+
+      portalBody.innerHTML = `
+        <div class="login-box">
+          <h4>${config.title}</h4>
+          <p>${config.desc}</p>
+          <div class="demo-hint">
+            <strong>Demo credentials:</strong> ${config.email} / <strong>1234</strong>
+          </div>
+          <form id="portalLoginForm">
+            <div class="form-group" style="margin-bottom:0.9rem;">
+              <label>Email Address</label>
+              <input type="email" id="loginEmail" value="${config.email}" required>
+            </div>
+            <div class="form-group" style="margin-bottom:1.2rem;">
+              <label>Password</label>
+              <input type="password" id="loginPass" value="1234" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">
+              <i class="fas fa-sign-in-alt"></i> ${config.btn}
+            </button>
+          </form>
+        </div>
+      `;
+
+      document.getElementById('portalLoginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (type === 'driver') renderDriverDashboard();
+        else if (type === 'customer') renderCustomerDashboard();
+        else renderManagementDashboard();
+      });
+    }
+
+    /* 5. DRIVER DASHBOARD */
+    function renderDriverDashboard() {
+      portalBody.innerHTML = `
+        <div class="portal-tabs">
+          <button class="portal-tab active" onclick="showTab(this, 'drv-plan')"><i class="fas fa-calendar-alt"></i> Work Schedule</button>
+          <button class="portal-tab" onclick="showTab(this, 'drv-docs')"><i class="fas fa-file-invoice"></i> Payslips & Documents</button>
+          <button class="portal-tab" onclick="showTab(this, 'drv-holiday')"><i class="fas fa-umbrella-beach"></i> Holiday Requests</button>
+          <button class="portal-tab" onclick="showTab(this, 'drv-defect')"><i class="fas fa-tools"></i> Truck Damage Report</button>
+          <button class="portal-tab" onclick="showTab(this, 'drv-cmr')"><i class="fas fa-file-upload"></i> CMR Uploads</button>
+          <button class="portal-tab" onclick="showTab(this, 'drv-announce')"><i class="fas fa-bullhorn"></i> Announcements</button>
+        </div>
+
+        <div id="drv-plan" class="portal-pane active">
+          <div class="dash-grid">
+            <div class="dash-card"><h5><i class="fas fa-truck"></i> Assigned Truck</h5><strong>DAF XF 480 — 2-ETQ-687</strong></div>
+            <div class="dash-card"><h5><i class="fas fa-road"></i> Week Trips</h5><strong>5 Active Routes</strong></div>
+            <div class="dash-card"><h5><i class="fas fa-clock"></i> Next Loading</h5><strong>07:00 — Antwerp Port</strong></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Day</th><th>Route</th><th>Cargo</th><th>Time</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Monday</td><td>Antwerp Port → Brussels</td><td>Container 40ft HC</td><td>07:00 - 14:00</td><td><span class="status-pill status-green">Confirmed</span></td></tr>
+              <tr><td>Tuesday</td><td>Antwerp → Rotterdam</td><td>24 Pallets Dry</td><td>06:00 - 16:30</td><td><span class="status-pill status-green">Confirmed</span></td></tr>
+              <tr><td>Wednesday</td><td>Rotterdam → Ghent</td><td>Reefer +4°C</td><td>08:00 - 17:00</td><td><span class="status-pill status-amber">Planned</span></td></tr>
+              <tr><td>Thursday</td><td>Ghent → Antwerp Warehouse</td><td>Cross-dock</td><td>09:00 - 15:00</td><td><span class="status-pill status-amber">Planned</span></td></tr>
+              <tr><td>Friday</td><td>Antwerp → Liège</td><td>20 Pallets</td><td>07:30 - 16:00</td><td><span class="status-pill status-amber">Planned</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="drv-docs" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>Document</th><th>Period / Type</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Payslip (Salary Document)</td><td>Monthly</td><td>30 Nov 2025</td><td><button class="action-btn" onclick="alert('Downloading payslip PDF...')">Download PDF</button></td></tr>
+              <tr><td>Employment Contract</td><td>Signed Copy</td><td>15 Jan 2024</td><td><button class="action-btn" onclick="alert('Downloading contract PDF...')">Download PDF</button></td></tr>
+              <tr><td>Annual Leave Balance</td><td>2025 Summary</td><td>01 Dec 2025</td><td><button class="action-btn" onclick="alert('Downloading summary...')">Download PDF</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="drv-holiday" class="portal-pane">
+          <div class="dash-card" style="max-width:560px;">
+            <h5>Submit Holiday Request</h5>
+            <form onsubmit="event.preventDefault(); alert('Holiday request submitted to management.');">
+              <div class="form-grid" style="margin-top:0.8rem;">
+                <div class="form-group"><label>Start Date</label><input type="date" required></div>
+                <div class="form-group"><label>End Date</label><input type="date" required></div>
+                <div class="form-group full"><label>Note</label><input type="text" placeholder="Optional remarks"></div>
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top:1rem;">Submit Request</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="drv-defect" class="portal-pane">
+          <div class="dash-card" style="max-width:560px;">
+            <h5>Truck Damage / Defect Reporting</h5>
+            <form onsubmit="event.preventDefault(); alert('Damage report sent to fleet maintenance.');">
+              <div class="form-group" style="margin-top:0.8rem; margin-bottom:0.8rem;">
+                <label>Truck / Trailer Plate</label>
+                <input type="text" value="DAF XF 480 — 2-ETQ-687" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0.8rem;">
+                <label>Damage / Defect Description</label>
+                <textarea rows="3" placeholder="Describe the damage or defect..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary">Send Damage Report</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="drv-cmr" class="portal-pane">
+          <div class="dash-card" style="max-width:560px;">
+            <h5>Digital CMR Upload</h5>
+            <form onsubmit="event.preventDefault(); alert('Digital CMR uploaded successfully.');">
+              <div class="form-group" style="margin-top:0.8rem; margin-bottom:0.8rem;">
+                <label>CMR Reference / Order #</label>
+                <input type="text" placeholder="e.g. CMR-2025-8841" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0.8rem;">
+                <label>Select CMR File (PDF / JPG)</label>
+                <input type="file" required>
+              </div>
+              <button type="submit" class="btn-primary"><i class="fas fa-upload"></i> Upload CMR</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="drv-announce" class="portal-pane">
+          <div class="dash-grid">
+            <div class="dash-card" style="border-left:4px solid var(--amber);">
+              <h5>Driving Licence Expiry</h5>
+              <strong>Valid until 14 Aug 2027</strong>
+            </div>
+            <div class="dash-card" style="border-left:4px solid var(--red);">
+              <h5>Code 95 Expiry Reminder</h5>
+              <strong>Expires in 95 days (24 Mar 2026)</strong>
+            </div>
+          </div>
+          <div class="dash-card">
+            <h5>Company Announcements</h5>
+            <p style="margin-top:0.5rem; font-size:0.9rem;"><strong>Port of Antwerp night schedule:</strong> New terminal gate slots active from next Monday.</p>
+            <p style="margin-top:0.5rem; font-size:0.9rem;"><strong>Winter safety briefing:</strong> Check winter tyres and snow chains on all trailers.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 6. CUSTOMER DASHBOARD */
+    function renderCustomerDashboard() {
+      portalBody.innerHTML = `
+        <div class="portal-tabs">
+          <button class="portal-tab active" onclick="showTab(this, 'cust-track')"><i class="fas fa-satellite-dish"></i> Tracking & Order History</button>
+          <button class="portal-tab" onclick="showTab(this, 'cust-docs')"><i class="fas fa-file-download"></i> Invoices & Proof of Delivery</button>
+          <button class="portal-tab" onclick="showTab(this, 'cust-book')"><i class="fas fa-plus-circle"></i> Book Transport</button>
+          <button class="portal-tab" onclick="showTab(this, 'cust-contact')"><i class="fas fa-headset"></i> Contact Planning</button>
+        </div>
+
+        <div id="cust-track" class="portal-pane active">
+          <div class="dash-grid">
+            <div class="dash-card"><h5>Active Shipment</h5><strong>ORD-2025-1042 — In Transit</strong></div>
+            <div class="dash-card"><h5>Current Location</h5><strong>Antwerp Port Terminal</strong></div>
+            <div class="dash-card"><h5>ETA Delivery</h5><strong>Tomorrow 14:30</strong></div>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>Route</th><th>Date</th><th>Status</th><th>Tracking</th></tr></thead>
+            <tbody>
+              <tr><td>ORD-2025-1042</td><td>Antwerp → Munich</td><td>19 Dec 2025</td><td><span class="status-pill status-green">In Transit</span></td><td>DAF 2-ETQ-687 — On Schedule</td></tr>
+              <tr><td>ORD-2025-1038</td><td>Antwerp Port → Brussels</td><td>16 Dec 2025</td><td><span class="status-pill status-green">Delivered</span></td><td>Signed POD available</td></tr>
+              <tr><td>ORD-2025-1021</td><td>Ghent → Rotterdam</td><td>10 Dec 2025</td><td><span class="status-pill status-green">Delivered</span></td><td>Signed POD available</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="cust-docs" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>Order #</th><th>Document</th><th>Date</th><th>Download</th></tr></thead>
+            <tbody>
+              <tr><td>ORD-2025-1042</td><td>Transport Invoice</td><td>19 Dec 2025</td><td><button class="action-btn" onclick="alert('Downloading invoice PDF...')">Invoice PDF</button></td></tr>
+              <tr><td>ORD-2025-1038</td><td>Proof of Delivery (POD)</td><td>16 Dec 2025</td><td><button class="action-btn" onclick="alert('Downloading POD PDF...')">POD PDF</button></td></tr>
+              <tr><td>ORD-2025-1021</td><td>Proof of Delivery (POD)</td><td>10 Dec 2025</td><td><button class="action-btn" onclick="alert('Downloading POD PDF...')">POD PDF</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="cust-book" class="portal-pane">
+          <div class="dash-card" style="max-width:620px;">
+            <h5>Online Transport Booking</h5>
+            <form onsubmit="event.preventDefault(); alert('Transport booking sent to planning department.');">
+              <div class="form-grid" style="margin-top:0.9rem;">
+                <div class="form-group"><label>Pickup</label><input type="text" placeholder="Address" required></div>
+                <div class="form-group"><label>Delivery</label><input type="text" placeholder="Address" required></div>
+                <div class="form-group"><label>Date</label><input type="date" required></div>
+                <div class="form-group"><label>Cargo / Pallets</label><input type="text" placeholder="e.g. 12 pallets, 6000 kg" required></div>
+              </div>
+              <button type="submit" class="btn-primary" style="margin-top:1rem;">Book Transport</button>
+            </form>
+          </div>
+        </div>
+
+        <div id="cust-contact" class="portal-pane">
+          <div class="dash-card" style="max-width:600px;">
+            <h5>Message Planning Department</h5>
+            <form onsubmit="event.preventDefault(); alert('Message sent to planning@agbenelux.be');">
+              <div class="form-group" style="margin-top:0.8rem; margin-bottom:0.8rem;">
+                <label>Subject / Order #</label>
+                <input type="text" placeholder="e.g. ORD-2025-1042" required>
+              </div>
+              <div class="form-group" style="margin-bottom:0.8rem;">
+                <label>Message</label>
+                <textarea rows="3" placeholder="Write your message..." required></textarea>
+              </div>
+              <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Send to Planning</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    /* 7. MANAGEMENT DASHBOARD */
+    function renderManagementDashboard() {
+      const reqRows = transportRequests.map(r => `
+        <tr>
+          <td><strong>${r.id}</strong></td>
+          <td>${r.company}</td>
+          <td>${r.route}</td>
+          <td>${r.dates}</td>
+          <td>${r.cargo}</td>
+          <td>${r.type}</td>
+          <td><span class="status-pill status-amber">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      portalBody.innerHTML = `
+        <div class="portal-tabs">
+          <button class="portal-tab active" onclick="showTab(this, 'mgmt-stats')"><i class="fas fa-chart-pie"></i> Business Statistics</button>
+          <button class="portal-tab" onclick="showTab(this, 'mgmt-requests')"><i class="fas fa-tasks"></i> Transport Requests (${transportRequests.length})</button>
+          <button class="portal-tab" onclick="showTab(this, 'mgmt-drivers')"><i class="fas fa-id-card"></i> Manage Drivers</button>
+          <button class="portal-tab" onclick="showTab(this, 'mgmt-customers')"><i class="fas fa-building"></i> Manage Customers</button>
+          <button class="portal-tab" onclick="showTab(this, 'mgmt-fleet')"><i class="fas fa-truck"></i> Fleet & Maintenance</button>
+        </div>
+
+        <div id="mgmt-stats" class="portal-pane active">
+          <div class="dash-grid">
+            <div class="dash-card"><h5>Active Drivers</h5><strong>38 Drivers</strong></div>
+            <div class="dash-card"><h5>Open Transport Requests</h5><strong>${transportRequests.length} Requests</strong></div>
+            <div class="dash-card"><h5>Fleet Availability</h5><strong>31 / 34 Vehicles</strong></div>
+            <div class="dash-card"><h5>On-Time Delivery KPI</h5><strong>98.4%</strong></div>
+          </div>
+          <div class="dash-grid">
+            <div class="dash-card"><h5>Monthly Shipments</h5><strong>412 Loads</strong></div>
+            <div class="dash-card"><h5>Antwerp Port Moves</h5><strong>186 Containers</strong></div>
+            <div class="dash-card"><h5>Reefer / Frozen Loads</h5><strong>74 Loads</strong></div>
+            <div class="dash-card"><h5>Maintenance Alerts</h5><strong>2 Trucks Due</strong></div>
+          </div>
+        </div>
+
+        <div id="mgmt-requests" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>Customer</th><th>Route</th><th>Dates</th><th>Cargo / Temp</th><th>Type</th><th>Status</th></tr></thead>
+            <tbody>${reqRows}</tbody>
+          </table>
+        </div>
+
+        <div id="mgmt-drivers" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>Driver</th><th>Truck</th><th>Licence / Code 95</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Pieter Janssens</td><td>DAF XF 480 — 2-ETQ-687</td><td>Code 95 valid 95 days</td><td><span class="status-pill status-green">On Route</span></td><td><button class="action-btn" onclick="alert('Driver profile opened')">View</button></td></tr>
+              <tr><td>Karim El Amrani</td><td>DAF XF — 2-ABC-901</td><td>Valid 2027</td><td><span class="status-pill status-green">Available</span></td><td><button class="action-btn" onclick="alert('Driver profile opened')">View</button></td></tr>
+              <tr><td>Sofie Vermeulen</td><td>DAF XG Reefer</td><td>Valid 2026</td><td><span class="status-pill status-amber">Holiday</span></td><td><button class="action-btn" onclick="alert('Driver profile opened')">View</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="mgmt-customers" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>Customer</th><th>Portal Status</th><th>Active Orders</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Flanders Pharma NV</td><td><span class="status-pill status-green">Active</span></td><td>3</td><td><button class="action-btn" onclick="alert('Customer record opened')">Manage</button></td></tr>
+              <tr><td>Benelux Retail BV</td><td><span class="status-pill status-green">Active</span></td><td>5</td><td><button class="action-btn" onclick="alert('Customer record opened')">Manage</button></td></tr>
+              <tr><td>Antwerp Port Logistics</td><td><span class="status-pill status-green">Active</span></td><td>2</td><td><button class="action-btn" onclick="alert('Customer record opened')">Manage</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="mgmt-fleet" class="portal-pane">
+          <table class="data-table">
+            <thead><tr><th>Vehicle</th><th>Type</th><th>Next Maintenance</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>2-ETQ-687 (DAF XF 480)</td><td>Tractor Unit</td><td>12 Jan 2026</td><td><span class="status-pill status-green">In Service</span></td><td><button class="action-btn" onclick="alert('Maintenance schedule updated')">Schedule</button></td></tr>
+              <tr><td>Trailer Reefer R-14</td><td>Refrigerated Trailer</td><td>Due in 4 days</td><td><span class="status-pill status-amber">Inspection Due</span></td><td><button class="action-btn" onclick="alert('Maintenance scheduled')">Schedule</button></td></tr>
+              <tr><td>Container Chassis C-09</td><td>40ft Skeletal</td><td>02 Feb 2026</td><td><span class="status-pill status-green">In Service</span></td><td><button class="action-btn" onclick="alert('Maintenance scheduled')">Schedule</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    /* 8. TAB SWITCHING */
+    function showTab(btn, paneId) {
+      btn.parentElement.querySelectorAll('.portal-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      const parent = btn.closest('.portal-body');
+      parent.querySelectorAll('.portal-pane').forEach(p => p.classList.remove('active'));
+      const target = parent.querySelector('#' + paneId);
+      if (target) target.classList.add('active');
+    }
+
+    const menu=document.querySelector('#menu'), toggle=document.querySelector('#toggle');
+    function showMenu(open){
+      menu.classList.toggle('open',open);
+      toggle.setAttribute('aria-expanded',String(open));
+    }
+    toggle.onclick=()=>showMenu(!menu.classList.contains('open'));
+    document.addEventListener('click',e=>{if(!toggle.contains(e.target))showMenu(false)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')showMenu(false)});
+    const labels=['services_link','coverage_link','contact_link','hero_title','hero_desc','btn_services'];
+    const copy={
+      en:['Services','Coverage','Contact','From Antwerp <span>to Europe.</span>','Road transport, cold chain logistics and warehousing near the Port of Antwerp.','Our services'],
+      nl:['Diensten','Werkgebied','Contact','Van Antwerpen <span>naar Europa.</span>','Wegtransport, gekoeld vervoer en opslag vlak bij de haven van Antwerpen.','Onze diensten'],
+      fr:['Services','Réseau','Contact','D’Anvers <span>vers l’Europe.</span>','Transport routier, chaîne du froid et entreposage près du port d’Anvers.','Nos services'],
+      de:['Leistungen','Streckennetz','Kontakt','Von Antwerpen <span>nach Europa.</span>','Straßentransport, Kühllogistik und Lagerung nahe dem Hafen von Antwerpen.','Leistungen']
+    };
+    for(const [lang,values] of Object.entries(copy)){
+      labels.forEach((key,i)=>translations[lang][key]=values[i]);
+      translations[lang].hero_badge='AG Benelux Transport';
+    }
+    setLang('en',document.querySelector('.lang-btn.active'));
+  </script>
+</body>
+</html>
